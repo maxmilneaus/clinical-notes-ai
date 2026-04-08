@@ -1,0 +1,52 @@
+# System Configuration for LLM-Native Automation
+# Version: 1.0
+# Purpose: Centralized configuration for all automation tools and workflows.
+
+# 1. Filesystem Paths
+# Defines the core directory structure for the entire system.
+paths:
+  clients_root: "/Volumes/Clients/Clients"
+  active_projects: "/Volumes/Clients/0/01 Projects/Active"
+  completed_projects: "/Volumes/Clients/0/01 Projects/Completed"
+  automation_scripts: "/Volumes/Clients/0/Automation/Scripts"
+  prompt_templates: "0/01 Projects/Active/Config-Driven Automation - Refactor/_sandbox/dependencies"
+  logs: "/Volumes/Clients/0/Automation/Logs"
+
+# 2. File Naming Conventions
+# Standardized patterns for all key files.
+naming_patterns:
+  audio: "S{session_num} - Audio.{ext}"
+  transcription: "S{session_num} - Transcription.md"
+  case_note: "S{session_num} - Case Note.md"
+
+# 3. LLM & API Settings
+# Configuration for the local Language Model server.
+llm_api:
+  url: "http://localhost:1234/v1/chat/completions"
+  default_model: "local-model" # This can be overridden by specific tools
+  timeout_seconds: 300
+  parameters:
+    temperature: 0.7
+    max_tokens: 4000
+
+# 4. Automation Tools & Chains
+# Defines the available automation workflows.
+tools:
+  - name: "case_note_generator"
+    description: "Generates a clinical case note from a transcription."
+    script: "generate_case_note.py"
+    chain:
+      - step: 1
+        name: "generate_main_body"
+        prompt_template: "Main Body.md"
+        model: "mlx-community/gemma-3-27b-it-qat-4bit"
+      - step: 2
+        name: "generate_dot_points"
+        prompt_template: "Dot Points.md"
+        model: "medgemma-27b-text-it-GGUF/medgemma-27b-text-it.Q4_K_M.gguf"
+
+# 5. Data Schemas (Future Placeholder)
+# This section will define the expected JSON structure for data entities.
+schemas:
+  client: "schemas/client_schema.json"
+  session: "schemas/session_schema.json"

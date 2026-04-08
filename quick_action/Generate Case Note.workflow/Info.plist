@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>AMDescription</key>
+	<dict>
+		<key>AMDInput</key>
+		<string>Selected file in Finder</string>
+		<key>AMDKeywords</key>
+		<array>
+			<string>clinical</string>
+			<string>notes</string>
+			<string>AI</string>
+			<string>transcription</string>
+		</array>
+		<key>AMDResult</key>
+		<string>Generated case note</string>
+		<key>AMDSummary</key>
+		<string>Generate a clinical case note from a transcription file using local AI</string>
+	</dict>
+	<key>CFBundleIdentifier</key>
+	<string>com.maxmilne.generate-case-note</string>
+	<key>CFBundleName</key>
+	<string>Generate Case Note</string>
+	<key>CFBundleVersion</key>
+	<string>1.0</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>Max Milne</string>
+</dict>
+</plist>

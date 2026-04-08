@@ -1,0 +1,39 @@
+MIT License
+
+Copyright (c) 2025 Max Milne
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+IMPORTANT NOTICE FOR CLINICAL USERS:
+
+This software is provided as a research and development project/portfolio piece.
+It is NOT a medical device and has NOT been evaluated by any regulatory authority
+(FDA, TGA, etc.).
+
+By using this software, you acknowledge that:
+1. You are responsible for reviewing all AI-generated content for accuracy
+2. You maintain professional liability for clinical decisions
+3. You follow your jurisdiction's regulations regarding AI assistance in clinical practice
+4. You obtain appropriate client consent
+5. You verify that the software meets your professional standards
+
+The author makes no claims about the suitability of this software for any
+particular clinical purpose. Use at your own risk and professional judgment.
