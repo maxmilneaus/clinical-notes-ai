@@ -46,13 +46,24 @@ This tool automates the formatting of clinical case notes using on-device LLMs. 
 ## Installation
 
 1. Clone this repository
-2. Install Python dependencies:
+2. Create and activate a Python virtual environment:
    ```bash
-   pip install requests pyyaml
+   python3 -m venv .venv
+   source .venv/bin/activate
    ```
-3. Configure LM Studio to run locally on `http://localhost:1234`
-4. Edit `config_example.yaml` and save as `config.yaml`
-5. Customize the prompts in `Prompts/` to match your clinical voice
+3. Install Python dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+4. Configure LM Studio to run locally on `http://localhost:1234`
+5. Copy `config_example.yaml` to `config.yaml`, then update paths and model names for your machine
+6. Customize the prompts in `Prompts/` to match your clinical voice
+7. Optional: run the installer to add the Finder Quick Action:
+   ```bash
+   ./install.sh
+   ```
+
+The installer adds a macOS Quick Action called **Generate Case Note**. It creates a local `.venv`, installs `requirements.txt`, and configures the Quick Action to prefer that environment. It does not replace your need to keep LM Studio running, keep `config.yaml` current, or review the generated note.
 
 ---
 
@@ -82,6 +93,40 @@ Organise client files within an encrypted Obsidian vault:
 4. **Right-click → Quick Actions → Generate Case Note** (runs the Python script)
 5. **Review and edit** the output in `S1 - Case Note.md`
 
+You can also run the script directly:
+
+```bash
+python3 generate_case_note.py "/path/to/Client/Transcriptions/S1 - Transcription.md" --config "/path/to/config.yaml"
+```
+
+The script expects transcription filenames like `S1 - Transcription.md`. The generated note is written in the client folder as `S1 - Case Note.md`. If a note with that name already exists, the script stops rather than overwriting it. Re-run with `--overwrite`, or choose a different destination with `--output`.
+
+To check paths and configuration without calling LM Studio or writing a note:
+
+```bash
+python3 generate_case_note.py "/path/to/Client/Transcriptions/S1 - Transcription.md" --config "/path/to/config.yaml" --dry-run
+```
+
+---
+
+## Daily Use
+
+For day-to-day use, keep the workflow simple:
+
+1. Start LM Studio and confirm the local server is running
+2. Load the model named in `config.yaml`
+3. Save the transcript in the client's `Transcriptions/` folder
+4. Run the Quick Action or command-line script
+5. Open the generated Markdown note in Obsidian and edit it before filing
+
+---
+
+## Safety and Review
+
+This project is local-first and designed for clinician-controlled documentation. It is not a medical device, diagnostic tool, risk assessment tool, or substitute for clinical judgement.
+
+Treat every generated note as a draft. Check names, dates, session numbers, clinical meaning, omissions, overstatements, and anything that could affect care, privacy, or records compliance. The AI can help with structure and wording; you remain responsible for the final clinical note.
+
 ---
 
 ## The Prompt Chain
@@ -108,10 +153,45 @@ The act of recalling and verbalising the session is where clinical synthesis hap
 - Requires comfort with local LLM setup
 - macOS-specific Quick Actions integration
 - Prompts tuned to a collaborative, non-directive, Australian English therapeutic voice
-- No error handling to speak of
+- Basic setup and API errors are reported in the terminal/log output, but this is still a prototype
 - Working prototype, not production software
 
 **Important:** This is not a medical device. You are responsible for reviewing all output for clinical accuracy.
+
+---
+
+## Troubleshooting
+
+**LM Studio is not responding**
+
+- Open LM Studio, load the model, and start the local server
+- Check that `config.yaml` uses `http://localhost:1234/v1/chat/completions`
+- If the request times out, try a smaller model, shorter transcript, or a longer `timeout_seconds`
+
+**The script cannot find `config.yaml`**
+
+- Copy `config_example.yaml` to `config.yaml`
+- Check the path you pass with `--config` when running manually
+- If using the Quick Action, make sure the workflow points at this repository's script and that your config is in the location expected by your local setup
+
+**The script cannot find a prompt file**
+
+- The prompt filenames in `config.yaml` must match the files in `Prompts/`
+- This repository currently uses `main_body.md` and `dot_points.md`
+- Filenames are case-sensitive on some systems, so `Main Body.md` and `main_body.md` are not always equivalent
+
+**The Quick Action is not visible**
+
+- Run `./install.sh` again from this repository
+- In Finder, right-click a Markdown transcription file and look under **Quick Actions**
+- Relaunch Finder if it does not appear immediately: Option-right-click the Finder icon in the Dock, then choose **Relaunch**
+- Check macOS Settings -> Privacy & Security -> Extensions if Quick Actions are disabled
+
+**The output is not where expected**
+
+- Use transcription filenames like `S1 - Transcription.md`
+- Put transcripts inside a `Transcriptions/` folder under the client folder
+- The generated note is written one level above `Transcriptions/`, for example `Client Name/S1 - Case Note.md`
 
 ---
 
